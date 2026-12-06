@@ -1,0 +1,919 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>N3ON Short Studio — Local AI Video Generator & Clipper</title>
+  <style>
+    :root {
+      --bg: #070a12;
+      --panel: #0f1524;
+      --panel-2: #151d32;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --ok: #34d399;
+      --err: #fb7185;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 18% 0%, #13213e 0%, var(--bg) 48%);
+      color: var(--text);
+      font-family: Inter, "Segoe UI", system-ui, sans-serif;
+    }
+    .shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      color: #04060b;
+      font-size: 18px;
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.35);
+    }
+    h1 { margin: 0; font-size: 22px; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 13px; margin-top: 2px; }
+    .header-links { display: flex; gap: 10px; }
+    .pill-link {
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .pill-link:hover { border-color: var(--accent); color: var(--accent); }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+      align-items: start;
+    }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+    .card {
+      background: rgba(15, 21, 36, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      backdrop-filter: blur(12px);
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      background: #0a0f1c;
+      padding: 6px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 11px 14px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #04060b;
+    }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    input[type="text"], input[type="number"], select, textarea {
+      width: 100%;
+      background: #0a0f1c;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 14px;
+      font-family: inherit;
+      margin-bottom: 14px;
+    }
+    textarea { min-height: 140px; resize: vertical; line-height: 1.5; }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); }
+
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: #0a0f1c;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+
+    .cta {
+      width: 100%;
+      padding: 14px 18px;
+      border: 0;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #04060b;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .cta:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .log-box {
+      margin-top: 18px;
+      background: #060911;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      color: #cbd5e1;
+      max-height: 220px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      display: none;
+    }
+    .log-box.visible { display: block; }
+    .status-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .status-running { background: rgba(56,189,248,0.18); color: var(--accent); }
+    .status-done { background: rgba(52,211,153,0.18); color: var(--ok); }
+    .status-error { background: rgba(251,113,133,0.18); color: var(--err); }
+
+    .player-wrap {
+      background: #05070d;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+    }
+    video {
+      width: 100%;
+      max-height: 480px;
+      background: #000;
+      display: block;
+    }
+    .video-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+    .video-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: #0a0f1c;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .video-item.active, .video-item:hover { border-color: var(--accent); }
+    .video-name { font-weight: 700; font-size: 13px; word-break: break-all; }
+    .video-meta { font-size: 11px; color: var(--muted); }
+    .dl-btn {
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .reveal { visibility: hidden; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="reveal">
+      <div class="brand">
+        <div class="logo">N3</div>
+        <div>
+          <h1>N3ON Short Studio</h1>
+          <div class="sub">Piper TTS + Faster-Whisper + Remotion — 100% Lokal di Laptop</div>
+        </div>
+      </div>
+      <div class="header-links">
+        <a class="pill-link" href="http://localhost:3000" target="_blank">Buka Remotion Studio ↗</a>
+      </div>
+    </header>
+
+    <div class="layout">
+      <!-- Left: Creator & Clipper Controls -->
+      <section class="card reveal">
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="text2short">⚡ Text-to-Short (AI Voiceover)</button>
+          <button class="tab-btn" data-tab="clipper">✂️ Video Clipper &amp; Auto-Caption</button>
+        </div>
+
+        <!-- Tab 1: Text to Short -->
+        <div id="tab-text2short" class="tab-pane active">
+          <div style="background:#0a0f1c;border:1px solid rgba(56,189,248,0.28);border-radius:14px;padding:14px;margin-bottom:16px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <label for="topicInput" style="margin:0;color:var(--accent);">✨ Auto-Generate Skrip dari Topik (100% Offline)</label>
+              <span id="engineTag" style="font-size:11px;color:var(--muted);">Checking local engine...</span>
+            </div>
+            <div class="row-2" style="margin-bottom:8px;">
+              <input id="topicInput" type="text" placeholder="Contoh: Cara kerja AI lokal di laptop" style="margin:0;" />
+              <select id="topicStyle" style="margin:0;">
+                <option value="tutorial" selected>Tutorial 3 Langkah</option>
+                <option value="facts">Fakta Mengejutkan</option>
+                <option value="mistakes">Kesalahan Fatal</option>
+                <option value="mindset">Mindset / Motivasi</option>
+              </select>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <button id="btnRandomTopic" type="button" style="padding:10px 12px;border-radius:10px;border:1px solid var(--accent-2);background:rgba(129,140,248,0.16);color:#c7d2fe;font-weight:700;font-size:13px;cursor:pointer;">
+                🎲 Random Topik (100 Ide)
+              </button>
+              <button id="btnAutoScript" type="button" style="padding:10px 12px;border-radius:10px;border:1px solid var(--accent);background:rgba(56,189,248,0.14);color:var(--accent);font-weight:700;font-size:13px;cursor:pointer;">
+                ✨ Auto-Generate Skrip
+              </button>
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div>
+              <label for="narrator">🎙️ Pilihan Narator (100% Offline)</label>
+              <select id="narrator">
+                <option value="id-news" selected>🇮🇩 News Anchor (Original Jernih)</option>
+                <option value="id-deep">🇮🇩 Deep Male (Berat / Storytelling)</option>
+                <option value="id-podcast">🇮🇩 Radio / Podcast Warm</option>
+                <option value="id-energetic">🇮🇩 Bright &amp; Energetic (Hook Cepat)</option>
+                <option value="en-ryan">🇺🇸 Ryan (Male — English)</option>
+                <option value="en-amy">🇺🇸 Amy (Female — English)</option>
+              </select>
+            </div>
+            <div>
+              <label for="lang">Bahasa Subtitle</label>
+              <select id="lang">
+                <option value="id" selected>Indonesia (id)</option>
+                <option value="en">English (en)</option>
+                <option value="auto">Auto Detect</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row-2" style="margin-bottom:14px;">
+            <div style="background:#0a0f1c;border:1px dashed rgba(52,211,153,0.45);border-radius:12px;padding:12px 14px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+                <label for="voUpload" style="margin:0;color:var(--ok);">🎧 Upload VO Luar</label>
+                <button id="btnClearVo" type="button" style="display:none;padding:3px 8px;border-radius:8px;border:1px solid var(--err);background:rgba(251,113,133,0.14);color:var(--err);font-size:11px;font-weight:700;cursor:pointer;">× Hapus</button>
+              </div>
+              <input id="voUpload" type="file" accept="audio/*" style="color:var(--muted);font-size:12px;margin-top:8px;width:100%;" />
+              <div id="voStatus" style="font-size:11px;color:var(--muted);margin-top:6px;">Default: pakai Narator Piper.</div>
+            </div>
+
+            <div style="background:#0a0f1c;border:1px dashed rgba(56,189,248,0.45);border-radius:12px;padding:12px 14px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+                <label for="bgPreset" style="margin:0;color:var(--accent);">🖼️ Background Video (Preset / Upload)</label>
+                <button id="btnClearBg" type="button" style="display:none;padding:3px 8px;border-radius:8px;border:1px solid var(--err);background:rgba(251,113,133,0.14);color:var(--err);font-size:11px;font-weight:700;cursor:pointer;">× Reset</button>
+              </div>
+              <select id="bgPreset" style="margin:8px 0 6px;padding:7px 10px;font-size:12px;">
+                <option value="">Gradient Neon (Default)</option>
+                <option value="backgrounds/tech-ai.jpg">⚡ Preset: Tech / AI (Cyber Server)</option>
+                <option value="backgrounds/storytelling.jpg">🌧️ Preset: Storytelling (Night Rain)</option>
+                <option value="backgrounds/fakta.jpg">🌑 Preset: Fakta (Dark Spotlight)</option>
+                <option value="backgrounds/tutorial.jpg">💻 Preset: Tips / Tutorial (Dark Desk)</option>
+              </select>
+              <input id="bgUpload" type="file" accept="image/*" style="color:var(--muted);font-size:11px;width:100%;" />
+              <div id="bgStatus" style="font-size:11px;color:var(--muted);margin-top:4px;">Pilih preset di atas atau upload gambar sendiri.</div>
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div>
+              <label for="hookTitle">Judul Hook (Scene 1)</label>
+              <input id="hookTitle" type="text" value="AUTO SHORT 100% LOKAL" />
+            </div>
+            <div>
+              <label for="badge">Badge Header</label>
+              <input id="badge" type="text" value="N3ON // AI VIDEO PIPELINE" />
+            </div>
+          </div>
+
+          <label for="script">Skrip Narasi (target 30–40 detik ≈ 80–100 kata)</label>
+          <textarea id="script">Stop habiskan berjam-jam cuma buat edit video short secara manual. Sekarang kamu bisa bikin video vertikal full otomatis, seratus persen lokal di laptop sendiri, tanpa bayar biaya API. Cukup gabungkan tiga alat open source ini. Pertama, Piper TTS untuk bikin suara narasi natural secara offline. Kedua, Faster Whisper untuk ekstrak subtitle akurat per kata dalam hitungan detik. Ketiga, Remotion untuk merakit animasi, visual, dan teks langsung jadi video full HD. Simpan video ini sekarang dan langsung coba hari ini.</textarea>
+
+          <div class="row-2">
+            <div>
+              <label for="speed">Tempo Suara (0.65 cepat – 1.1 lambat)</label>
+              <input id="speed" type="number" step="0.02" min="0.60" max="1.20" value="0.78" />
+            </div>
+            <div>
+              <label for="accentColor">Warna Aksen</label>
+              <input id="accentColor" type="color" value="#38bdf8" style="height:42px;padding:4px;cursor:pointer;width:100%;background:#0a0f1c;border:1px solid var(--border);border-radius:12px;" />
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div>
+              <label for="ambientStyle">🎵 Musik Latar / Ambient (100% Offline)</label>
+              <select id="ambientStyle">
+                <option value="cyber-pulse" selected>⚡ Cyber Synth Pulse (Tech / AI)</option>
+                <option value="warm-pad">🌊 Warm Deep Pad (Halus / Netral)</option>
+                <option value="lofi-chill">🎧 Lo-Fi Chill Chord (Storytelling)</option>
+                <option value="tension-dark">🌑 Dark Cinematic Drone (Fakta / Warning)</option>
+                <option value="upbeat-arp">✨ Upbeat Pluck Pulse (Tips / Tutorial)</option>
+                <option value="none">🔇 Tanpa Musik Latar</option>
+              </select>
+            </div>
+            <div>
+              <label for="ambientVol">🔊 Volume Ambient (<span id="ambientVolVal">1.2x</span>)</label>
+              <input id="ambientVol" type="range" min="0.2" max="2.5" step="0.1" value="1.2" style="width:100%;margin-top:10px;accent-color:var(--accent);" />
+            </div>
+          </div>
+
+          <button id="btnGenerate" class="cta">🚀 Generate Voiceover, Captions &amp; Render MP4</button>
+        </div>
+
+        <!-- Tab 2: Video Clipper -->
+        <div id="tab-clipper" class="tab-pane">
+          <label for="clipFile">Upload Video / Audio (.mp4, .mov, .wav, .mp3)</label>
+          <input id="clipFile" type="file" accept="video/*,audio/*" style="margin-bottom:14px;color:var(--muted);" />
+
+          <div class="row-2">
+            <div>
+              <label for="clipTitle">Judul Overlay</label>
+              <input id="clipTitle" type="text" value="Auto-Caption Highlight" />
+            </div>
+            <div>
+              <label for="clipFormat">Format Output</label>
+              <select id="clipFormat">
+                <option value="vertical" selected>9:16 Vertical (1080×1920)</option>
+                <option value="landscape">16:9 Landscape (1920×1080)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row-3">
+            <div>
+              <label for="clipStart">Mulai (opsional, ex: 00:00:10)</label>
+              <input id="clipStart" type="text" placeholder="00:00:00" />
+            </div>
+            <div>
+              <label for="clipDuration">Durasi Detik (opsional)</label>
+              <input id="clipDuration" type="number" min="3" max="120" placeholder="30" />
+            </div>
+            <div>
+              <label for="clipLang">Bahasa</label>
+              <select id="clipLang">
+                <option value="auto" selected>Auto Detect</option>
+                <option value="id">Indonesia (id)</option>
+                <option value="en">English (en)</option>
+              </select>
+            </div>
+          </div>
+
+          <button id="btnClip" class="cta">✂️ Potong Klip, Transkripsi &amp; Render MP4</button>
+        </div>
+
+        <div id="logBox" class="log-box">
+          <div id="statusBadge" class="status-badge status-running">IDLE</div>
+          <div id="logText"></div>
+        </div>
+      </section>
+
+      <!-- Right: Live Player & Render Gallery -->
+      <section class="card reveal">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap;">
+          <strong style="font-size:16px;">🎬 Preview &amp; Hasil Render (<span id="videoCount">0</span>)</strong>
+          <div style="display:flex;gap:8px;">
+            <button id="btnRefresh" class="pill-link" style="cursor:pointer;">🔄 Refresh</button>
+            <button id="btnClearAll" class="pill-link" style="cursor:pointer;border-color:rgba(251,113,133,0.4);color:var(--err);">🧹 Hapus Semua</button>
+          </div>
+        </div>
+        <div class="player-wrap">
+          <video id="player" controls playsinline></video>
+        </div>
+
+        <div style="background:#0a0f1c;border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+            <strong style="font-size:13px;color:var(--accent);">📋 Metadata Siap Upload (TikTok / Reels / Shorts)</strong>
+            <button id="btnCopyMeta" type="button" class="pill-link" style="padding:5px 10px;font-size:12px;cursor:pointer;border-color:var(--accent);color:var(--accent);">📋 Copy Semua</button>
+          </div>
+          <label for="metaTitle">Judul Video</label>
+          <input id="metaTitle" type="text" value="AUTO SHORT 100% LOKAL — Bikin Video Tanpa Biaya API!" style="margin-bottom:10px;font-size:13px;padding:8px 10px;" />
+          <label for="metaDesc">Deskripsi / Caption</label>
+          <textarea id="metaDesc" style="min-height:74px;margin-bottom:10px;font-size:13px;padding:8px 10px;">Bikin video short otomatis 100% lokal di laptop pakai Piper TTS, Faster-Whisper, dan Remotion. Tonton sampai habis, simpan video ini biar nggak lupa stack-nya, dan tulis di komentar topik apa lagi yang mau dibahas!</textarea>
+          <label for="metaHashtags">Hashtags</label>
+          <input id="metaHashtags" type="text" value="#ailokal #automation #remotion #fasterwhisper #pipertts #shorts #reelsindonesia #tiktokindonesia #fyp" style="margin-bottom:0;font-size:12px;padding:8px 10px;color:#7dd3fc;" />
+        </div>
+
+        <div id="videoList" class="video-list"></div>
+      </section>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script>
+    // GSAP entrance
+    gsap.from(".reveal", { y: 20, autoAlpha: 0, duration: 0.55, stagger: 0.08, ease: "power3.out" });
+
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-pane").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    const player = document.getElementById("player");
+    const videoList = document.getElementById("videoList");
+    const logBox = document.getElementById("logBox");
+    const statusBadge = document.getElementById("statusBadge");
+    const logText = document.getElementById("logText");
+
+    const videoCount = document.getElementById("videoCount");
+    const btnRefresh = document.getElementById("btnRefresh");
+    const btnClearAll = document.getElementById("btnClearAll");
+    const ambientVolInput = document.getElementById("ambientVol");
+    const ambientVolVal = document.getElementById("ambientVolVal");
+    const voUploadInput = document.getElementById("voUpload");
+    const voStatus = document.getElementById("voStatus");
+    const btnClearVo = document.getElementById("btnClearVo");
+    const bgPreset = document.getElementById("bgPreset");
+    const bgUploadInput = document.getElementById("bgUpload");
+    const bgStatus = document.getElementById("bgStatus");
+    const btnClearBg = document.getElementById("btnClearBg");
+    let uploadedVoFile = "";
+    let uploadedBgImage = "";
+
+    bgPreset.addEventListener("change", () => {
+      uploadedBgImage = bgPreset.value;
+      bgUploadInput.value = "";
+      if (uploadedBgImage) {
+        bgStatus.style.color = "var(--accent)";
+        bgStatus.textContent = "✓ Preset aktif: " + bgPreset.options[bgPreset.selectedIndex].text;
+        btnClearBg.style.display = "inline-block";
+      } else {
+        bgStatus.style.color = "var(--muted)";
+        bgStatus.textContent = "Pilih preset di atas atau upload gambar sendiri.";
+        btnClearBg.style.display = "none";
+      }
+    });
+
+    bgUploadInput.addEventListener("change", async () => {
+      const file = bgUploadInput.files[0];
+      if (!file) return;
+      bgStatus.textContent = "⏳ Mengunggah " + file.name + "...";
+      try {
+        const res = await fetch("/api/upload-bg?filename=" + encodeURIComponent(file.name), {
+          method: "POST",
+          body: file,
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Upload BG gagal");
+        uploadedBgImage = data.bgImage;
+        bgPreset.value = "";
+        bgStatus.style.color = "var(--accent)";
+        bgStatus.textContent = "✓ BG upload: " + data.originalName;
+        btnClearBg.style.display = "inline-block";
+      } catch (e) {
+        bgStatus.style.color = "var(--err)";
+        bgStatus.textContent = "Error: " + e.message;
+      }
+    });
+
+    btnClearBg.addEventListener("click", () => {
+      uploadedBgImage = "";
+      bgPreset.value = "";
+      bgUploadInput.value = "";
+      bgStatus.style.color = "var(--muted)";
+      bgStatus.textContent = "Pilih preset di atas atau upload gambar sendiri.";
+      btnClearBg.style.display = "none";
+    });
+
+    ambientVolInput.addEventListener("input", () => {
+      ambientVolVal.textContent = Number(ambientVolInput.value).toFixed(1) + "x";
+    });
+
+    voUploadInput.addEventListener("change", async () => {
+      const file = voUploadInput.files[0];
+      if (!file) return;
+      voStatus.textContent = "⏳ Mengunggah " + file.name + "...";
+      try {
+        const res = await fetch("/api/upload-vo?filename=" + encodeURIComponent(file.name), {
+          method: "POST",
+          body: file,
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Upload gagal");
+        uploadedVoFile = data.voFile;
+        voStatus.style.color = "var(--ok)";
+        voStatus.textContent = "✓ VO siap: " + data.originalName + " (Piper dilewati)";
+        btnClearVo.style.display = "inline-block";
+      } catch (e) {
+        voStatus.style.color = "var(--err)";
+        voStatus.textContent = "Error: " + e.message;
+      }
+    });
+
+    btnClearVo.addEventListener("click", () => {
+      uploadedVoFile = "";
+      voUploadInput.value = "";
+      voStatus.style.color = "var(--muted)";
+      voStatus.textContent = "Belum ada VO upload — pakai Narator Piper di atas.";
+      btnClearVo.style.display = "none";
+    });
+
+    const metaTitle = document.getElementById("metaTitle");
+    const metaDesc = document.getElementById("metaDesc");
+    const metaHashtags = document.getElementById("metaHashtags");
+    const btnCopyMeta = document.getElementById("btnCopyMeta");
+
+    function applyMetadata(m) {
+      if (!m) return;
+      if (m.title) metaTitle.value = m.title;
+      if (m.description) metaDesc.value = m.description;
+      if (m.hashtags) metaHashtags.value = m.hashtags;
+    }
+
+    btnCopyMeta.addEventListener("click", async () => {
+      const full = `${metaTitle.value.trim()}\n\n${metaDesc.value.trim()}\n\n${metaHashtags.value.trim()}`;
+      try {
+        await navigator.clipboard.writeText(full);
+        btnCopyMeta.textContent = "✓ Tersalin!";
+        setTimeout(() => { btnCopyMeta.textContent = "📋 Copy Semua"; }, 1800);
+      } catch {
+        alert("Gagal copy otomatis — blok teks manual ya, Operator.");
+      }
+    });
+
+    async function loadVideos(selectUrl) {
+      btnRefresh.textContent = "⏳ Refresh...";
+      try {
+        const res = await fetch("/api/videos?_t=" + Date.now(), { cache: "no-store" });
+        const { videos } = await res.json();
+        videoCount.textContent = String(videos.length);
+        videoList.innerHTML = "";
+        if (!videos.length) {
+          player.removeAttribute("src");
+          player.load();
+          videoList.innerHTML = '<div class="sub">Belum ada video di folder out/.</div>';
+          return;
+        }
+        const currentSrc = player.getAttribute("src");
+        const exists = videos.some((v) => v.url === currentSrc);
+        const activeUrl = selectUrl || (exists ? currentSrc : videos[0].url);
+        if (currentSrc !== activeUrl) {
+          player.src = activeUrl;
+        }
+        videos.forEach((v) => {
+          const row = document.createElement("div");
+          row.className = "video-item" + (v.url === activeUrl ? " active" : "");
+          row.innerHTML = `
+            <div>
+              <div class="video-name">${v.name}</div>
+              <div class="video-meta">${v.sizeMB} MB • ${new Date(v.updatedAt).toLocaleString()}</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-shrink:0;">
+              <a class="dl-btn" href="${v.url}" download="${v.name}" onclick="event.stopPropagation()">Download</a>
+              <button class="dl-btn del-btn" type="button" style="border:0;cursor:pointer;background:rgba(251,113,133,0.16);color:var(--err);">Hapus</button>
+            </div>
+          `;
+          row.querySelector(".del-btn").addEventListener("click", async (ev) => {
+            ev.stopPropagation();
+            await fetch("/api/videos/" + encodeURIComponent(v.name), { method: "DELETE" });
+            await loadVideos();
+          });
+          row.addEventListener("click", () => {
+            player.src = v.url;
+            player.play().catch(() => {});
+            if (v.metadata) applyMetadata(v.metadata);
+            document.querySelectorAll(".video-item").forEach((el) => el.classList.remove("active"));
+            row.classList.add("active");
+          });
+          videoList.appendChild(row);
+        });
+      } finally {
+        btnRefresh.textContent = "🔄 Refresh";
+      }
+    }
+
+    btnClearAll.addEventListener("click", async () => {
+      if (!confirm("Hapus semua file MP4 di folder out/?")) return;
+      await fetch("/api/videos", { method: "DELETE" });
+      await loadVideos();
+    });
+
+    async function pollJob(jobId, onFinish) {
+      logBox.classList.add("visible");
+      const timer = setInterval(async () => {
+        const res = await fetch("/api/jobs/" + jobId);
+        const job = await res.json();
+        statusBadge.textContent = job.status.toUpperCase();
+        statusBadge.className = "status-badge status-" + job.status;
+        logText.textContent = (job.logs || []).join("\n");
+        logBox.scrollTop = logBox.scrollHeight;
+        if (job.status === "done" || job.status === "error") {
+          clearInterval(timer);
+          if (job.outputFile) {
+            await loadVideos(job.outputFile);
+            player.play().catch(() => {});
+          }
+          onFinish();
+        }
+      }, 1200);
+    }
+
+    const btnGenerate = document.getElementById("btnGenerate");
+    btnGenerate.addEventListener("click", async () => {
+      btnGenerate.disabled = true;
+      logBox.classList.add("visible");
+      statusBadge.textContent = "STARTING";
+      statusBadge.className = "status-badge status-running";
+      logText.textContent = "Mengirim job ke backend...";
+      try {
+        const res = await fetch("/api/generate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            hookTitle: document.getElementById("hookTitle").value,
+            badge: document.getElementById("badge").value,
+            script: document.getElementById("script").value,
+            narrator: document.getElementById("narrator").value,
+            voFile: uploadedVoFile,
+            bgImage: uploadedBgImage,
+            speed: Number(document.getElementById("speed").value),
+            language: document.getElementById("lang").value,
+            accentColor: document.getElementById("accentColor").value,
+            ambientStyle: document.getElementById("ambientStyle").value,
+            ambientVol: Number(ambientVolInput.value),
+            topic: document.getElementById("topicInput").value,
+            style: document.getElementById("topicStyle").value,
+            metaTitle: metaTitle.value,
+            metaDescription: metaDesc.value,
+            metaHashtags: metaHashtags.value,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Gagal memulai job");
+        pollJob(data.jobId, () => { btnGenerate.disabled = false; });
+      } catch (e) {
+        statusBadge.textContent = "ERROR";
+        statusBadge.className = "status-badge status-error";
+        logText.textContent = e.message;
+        btnGenerate.disabled = false;
+      }
+    });
+
+    const btnClip = document.getElementById("btnClip");
+    btnClip.addEventListener("click", async () => {
+      const file = document.getElementById("clipFile").files[0];
+      if (!file) return alert("Pilih file video/audio dulu, Operator.");
+      btnClip.disabled = true;
+      logBox.classList.add("visible");
+      statusBadge.textContent = "UPLOADING";
+      statusBadge.className = "status-badge status-running";
+      logText.textContent = "Mengunggah file " + file.name + "...";
+      try {
+        const qs = new URLSearchParams({
+          filename: file.name,
+          title: document.getElementById("clipTitle").value,
+          format: document.getElementById("clipFormat").value,
+          start: document.getElementById("clipStart").value,
+          duration: document.getElementById("clipDuration").value,
+          language: document.getElementById("clipLang").value,
+          accentColor: document.getElementById("accentColor").value,
+        });
+        const res = await fetch("/api/clip?" + qs.toString(), { method: "POST", body: file });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Gagal memulai clip job");
+        pollJob(data.jobId, () => { btnClip.disabled = false; });
+      } catch (e) {
+        statusBadge.textContent = "ERROR";
+        statusBadge.className = "status-badge status-error";
+        logText.textContent = e.message;
+        btnClip.disabled = false;
+      }
+    });
+
+    const TOPICS_100 = [
+      "Bikin video short otomatis 100% lokal tanpa biaya API",
+      "Cara kerja AI lokal di laptop tanpa internet",
+      "3 tool open-source pengganti software edit video mahal",
+      "Cara ubah teks jadi suara narasi natural secara offline",
+      "Cara bikin subtitle otomatis akurat per kata pakai Whisper",
+      "Perbedaan AI cloud vs AI lokal untuk privasi data",
+      "Cara otomasi konten harian cuma pakai script terminal",
+      "Kenapa AI lokal makin cepat di laptop spek biasa",
+      "Cara bangun asisten AI pribadi di komputer sendiri",
+      "3 workflow AI yang paling hemat waktu buat solo builder",
+      "Cara ubah podcast 1 jam jadi 10 klip short otomatis",
+      "Kenapa banyak orang salah pakai prompt AI",
+      "Cara pakai FFmpeg buat potong dan compress video super cepat",
+      "Cara bikin animasi video pakai kode React di Remotion",
+      "Tool gratis buat bikin voiceover tanpa langganan bulanan",
+      "Cara jaga privasi file kerja saat pakai AI",
+      "Kenapa skill automation lebih mahal daripada kerja manual",
+      "Cara bikin sistem backup otomatis biar data kerja aman",
+      "3 kebiasaan programmer senior saat debugging error",
+      "Cara belajar coding lebih cepat lewat proyek nyata",
+      "Aturan 20 menit buat ngalahin rasa malas mulai kerja",
+      "Kenapa to-do list panjang justru bikin nggak produktif",
+      "Cara pakai teknik time-blocking buat kerja fokus 2 jam",
+      "3 distraksi kecil yang diam-diam nyolong 3 jam sehari",
+      "Cara bikin sistem kerja harian yang nggak bergantung mood",
+      "Kenapa multitasking bikin kualitas kerja turun drastis",
+      "Cara bangun kebiasaan deep work di lingkungan ramai",
+      "Teknik 3 prioritas utama sebelum buka HP di pagi hari",
+      "Cara evaluasi mingguan 10 menit biar hidup lebih terarah",
+      "Kenapa perfeksionisme adalah musuh terbesar eksekusi",
+      "Cara selesaikan proyek besar dengan metode potong kecil",
+      "Rutinitas 15 menit malam hari biar besok langsung gas",
+      "Cara bilang tidak ke kerjaan yang nggak berdampak",
+      "Kenapa istirahat terencana bikin output kerja naik dua kali lipat",
+      "Cara rapihin file dan folder kerja biar nggak buang waktu cari",
+      "Metode 2 menit buat beresin tugas-tugas kecil numpuk",
+      "Cara keluar dari jebakan sibuk tapi nggak ada hasil",
+      "Kenapa mencatat ide di satu tempat bikin otak lebih tenang",
+      "Cara jaga energi fokus sepanjang hari tanpa kopi berlebihan",
+      "Prinsip 80/20 buat memangkas separuh beban kerja",
+      "Cara atur gaji biar nggak habis sebelum tengah bulan",
+      "3 pengeluaran kecil yang diam-diam bikin tabungan bocor",
+      "Cara bangun dana darurat dari nol secara realistis",
+      "Perbedaan aset produktif vs barang konsumtif",
+      "Cara mulai side hustle digital tanpa modal besar",
+      "Kenapa jual solusi lebih laku daripada jual fitur",
+      "Cara validasi ide produk dalam 48 jam sebelum bikin aplikasinya",
+      "3 kesalahan pemula saat mulai bangun bisnis online",
+      "Cara tentukan harga jasa biar nggak banting harga",
+      "Kenapa punya satu skill tajam lebih cuan daripada serba tanggung",
+      "Cara bikin produk digital sekali buat jual berkali-kali",
+      "Kesalahan fatal nabung cuma dari sisa uang bulanan",
+      "Cara bangun portofolio yang langsung menarik klien",
+      "Kenapa personal branding penting buat freelancer dan builder",
+      "Cara negosiasi harga dengan klien tanpa terlihat putus asa",
+      "3 metrik sederhana yang wajib dicek pemilik bisnis kecil",
+      "Cara ubah hobi teknis jadi layanan berbayar",
+      "Kenapa fokus ke satu niche bikin penjualan lebih cepat naik",
+      "Cara hindari utang konsumtif di era paylater",
+      "Mindset bangun sumber penghasilan kedua sambil kerja tetap",
+      "Rahasia 3 detik pertama biar penonton nggak langsung scroll",
+      "Struktur skrip short 35 detik yang bikin orang nonton sampai habis",
+      "Kenapa audio jernih lebih penting daripada kamera mahal",
+      "Cara pakai subtitle dinamis biar retensi video naik tajam",
+      "3 kesalahan pemula saat bikin video TikTok dan Reels",
+      "Cara cari 30 ide konten dalam 15 menit dari masalah audiens",
+      "Kenapa konsisten upload 3 kali seminggu lebih baik daripada viral sekali",
+      "Cara bikin hook penasaran tanpa terasa clickbait murahan",
+      "Teknik pacing cepat biar video pendek terasa padat dan enak ditonton",
+      "Cara daur ulang 1 artikel panjang jadi 5 video short",
+      "Kenapa CTA simpel di akhir video lebih efektif daripada minta semua hal",
+      "Cara baca analitik retensi biar tahu detik mana penonton kabur",
+      "Rahasia pencahayaan murah biar video terlihat profesional",
+      "Cara bikin konten edukasi yang nggak membosankan",
+      "Kenapa storytelling pendek lebih nempel daripada teori panjang",
+      "Cara batch produksi 10 video short dalam satu sore",
+      "3 warna kontras terbaik untuk teks caption di video vertikal",
+      "Cara atasi rasa malu ngomong di depan kamera atau mic",
+      "Kenapa niche spesifik lebih cepat dapat follower loyal",
+      "Cara ubah komentar penonton jadi ide video berikutnya",
+      "Kenapa konsistensi kecil tiap hari mengalahkan motivasi besar sesaat",
+      "Cara berhenti membandingkan progres diri sendiri dengan orang lain",
+      "Aturan 1 persen lebih baik setiap hari selama setahun",
+      "Kenapa berani mulai versi jelek adalah kunci cepat jago",
+      "Cara menghadapi rasa takut gagal sebelum ambil keputusan besar",
+      "3 kebiasaan orang yang cepat naik level di karirnya",
+      "Cara belajar skill baru dua kali lebih cepat dengan metode praktik",
+      "Kenapa lingkungan pertemanan diam-diam membentuk standar hidup",
+      "Cara tetap disiplin saat hasil belum kelihatan sama sekali",
+      "Perbedaan orang yang banyak rencana vs orang yang fokus eksekusi",
+      "Cara bangun kepercayaan diri lewat bukti kerja nyata",
+      "Kenapa berhenti cari validasi orang lain bikin hidup lebih ringan",
+      "Cara bangkit cepat setelah proyek gagal total",
+      "Teknik komunikasi singkat dan jelas di dunia kerja profesional",
+      "Kenapa membaca 10 halaman sehari mengubah cara berpikir dalam setahun",
+      "Cara mengelola stres kerja sebelum kena burnout",
+      "3 pertanyaan penting sebelum terima tawaran kerja atau proyek baru",
+      "Kenapa tanggung jawab penuh adalah shortcut kedewasaan",
+      "Cara menjaga fokus jangka panjang di era serba instan",
+      "Satu keputusan kecil hari ini yang bisa ubah arah 1 tahun ke depan"
+    ];
+
+    const btnAutoScript = document.getElementById("btnAutoScript");
+    const btnRandomTopic = document.getElementById("btnRandomTopic");
+    const engineTag = document.getElementById("engineTag");
+    const narratorSelect = document.getElementById("narrator");
+    const langSelect = document.getElementById("lang");
+
+    narratorSelect.addEventListener("change", () => {
+      langSelect.value = narratorSelect.value.startsWith("en-") ? "en" : "id";
+    });
+
+    btnRandomTopic.addEventListener("click", () => {
+      const pick = TOPICS_100[Math.floor(Math.random() * TOPICS_100.length)];
+      const styles = ["tutorial", "facts", "mistakes", "mindset"];
+      document.getElementById("topicInput").value = pick;
+      document.getElementById("topicStyle").value = styles[Math.floor(Math.random() * styles.length)];
+      btnAutoScript.click();
+    });
+
+    async function checkEngine() {
+      try {
+        const res = await fetch("/api/health");
+        const data = await res.json();
+        engineTag.textContent = data.ollamaModel
+          ? "Ollama LLM: " + data.ollamaModel
+          : "Offline Blueprint Engine";
+      } catch {
+        engineTag.textContent = "Offline Blueprint Engine";
+      }
+    }
+
+    btnAutoScript.addEventListener("click", async () => {
+      const topic = document.getElementById("topicInput").value.trim();
+      if (!topic) return alert("Ketik topiknya dulu, Operator.");
+      btnAutoScript.disabled = true;
+      btnAutoScript.textContent = "⏳ Meracik skrip 35 detik...";
+      try {
+        const res = await fetch("/api/script", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            topic,
+            style: document.getElementById("topicStyle").value,
+            language: document.getElementById("lang").value === "en" ? "en" : "id",
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Gagal generate skrip");
+        document.getElementById("hookTitle").value = data.hookTitle;
+        document.getElementById("badge").value = data.badge;
+        document.getElementById("script").value = data.script;
+        if (data.metadata) applyMetadata(data.metadata);
+        engineTag.textContent = "Generated via " + data.engine;
+      } catch (e) {
+        alert(e.message);
+      } finally {
+        btnAutoScript.disabled = false;
+        btnAutoScript.textContent = "✨ Auto-Generate Skrip dari Topik";
+      }
+    });
+
+    document.getElementById("btnRefresh").addEventListener("click", () => loadVideos());
+    checkEngine();
+    loadVideos();
+  </script>
+</body>
+</html>

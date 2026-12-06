@@ -1,0 +1,709 @@
+[
+  {
+    "text": "Stop",
+    "startMs": 0,
+    "endMs": 280,
+    "timestampMs": 140,
+    "confidence": 0.1006
+  },
+  {
+    "text": " habiskan",
+    "startMs": 280,
+    "endMs": 800,
+    "timestampMs": 540,
+    "confidence": 0.9642
+  },
+  {
+    "text": " berjalan",
+    "startMs": 800,
+    "endMs": 1180,
+    "timestampMs": 990,
+    "confidence": 0.5548
+  },
+  {
+    "text": "-jalan",
+    "startMs": 1180,
+    "endMs": 1380,
+    "timestampMs": 1280,
+    "confidence": 0.9194
+  },
+  {
+    "text": " cuma",
+    "startMs": 1380,
+    "endMs": 1600,
+    "timestampMs": 1490,
+    "confidence": 0.6762
+  },
+  {
+    "text": " buat",
+    "startMs": 1600,
+    "endMs": 1940,
+    "timestampMs": 1770,
+    "confidence": 0.9882
+  },
+  {
+    "text": " edit",
+    "startMs": 1940,
+    "endMs": 2140,
+    "timestampMs": 2040,
+    "confidence": 0.7541
+  },
+  {
+    "text": " video",
+    "startMs": 2140,
+    "endMs": 2460,
+    "timestampMs": 2300,
+    "confidence": 0.8946
+  },
+  {
+    "text": " soar",
+    "startMs": 2460,
+    "endMs": 2820,
+    "timestampMs": 2640,
+    "confidence": 0.5171
+  },
+  {
+    "text": " setara",
+    "startMs": 2820,
+    "endMs": 3180,
+    "timestampMs": 3000,
+    "confidence": 0.8724
+  },
+  {
+    "text": " manual.",
+    "startMs": 3180,
+    "endMs": 3560,
+    "timestampMs": 3370,
+    "confidence": 0.9183
+  },
+  {
+    "text": " Sekarang",
+    "startMs": 3920,
+    "endMs": 4260,
+    "timestampMs": 4090,
+    "confidence": 0.9949
+  },
+  {
+    "text": " kamu",
+    "startMs": 4260,
+    "endMs": 4520,
+    "timestampMs": 4390,
+    "confidence": 0.9665
+  },
+  {
+    "text": " bisa",
+    "startMs": 4520,
+    "endMs": 4820,
+    "timestampMs": 4670,
+    "confidence": 0.9936
+  },
+  {
+    "text": " bikin",
+    "startMs": 4820,
+    "endMs": 5140,
+    "timestampMs": 4980,
+    "confidence": 0.9104
+  },
+  {
+    "text": " video",
+    "startMs": 5140,
+    "endMs": 5420,
+    "timestampMs": 5280,
+    "confidence": 0.9416
+  },
+  {
+    "text": " vertikalful",
+    "startMs": 5420,
+    "endMs": 6120,
+    "timestampMs": 5770,
+    "confidence": 0.3931
+  },
+  {
+    "text": " otomatis,",
+    "startMs": 6120,
+    "endMs": 6800,
+    "timestampMs": 6460,
+    "confidence": 0.8221
+  },
+  {
+    "text": " 100",
+    "startMs": 7020,
+    "endMs": 7220,
+    "timestampMs": 7120,
+    "confidence": 0.9156
+  },
+  {
+    "text": "%",
+    "startMs": 7220,
+    "endMs": 7640,
+    "timestampMs": 7430,
+    "confidence": 0.8591
+  },
+  {
+    "text": " lokal",
+    "startMs": 7640,
+    "endMs": 8000,
+    "timestampMs": 7820,
+    "confidence": 0.8163
+  },
+  {
+    "text": " di",
+    "startMs": 8000,
+    "endMs": 8160,
+    "timestampMs": 8080,
+    "confidence": 0.8845
+  },
+  {
+    "text": " laptop",
+    "startMs": 8160,
+    "endMs": 8400,
+    "timestampMs": 8280,
+    "confidence": 0.9941
+  },
+  {
+    "text": " sendiri,",
+    "startMs": 8400,
+    "endMs": 8860,
+    "timestampMs": 8630,
+    "confidence": 0.886
+  },
+  {
+    "text": " tanpa",
+    "startMs": 9240,
+    "endMs": 9460,
+    "timestampMs": 9350,
+    "confidence": 0.9179
+  },
+  {
+    "text": " bayar",
+    "startMs": 9460,
+    "endMs": 9780,
+    "timestampMs": 9620,
+    "confidence": 0.9171
+  },
+  {
+    "text": " biaya",
+    "startMs": 9780,
+    "endMs": 10000,
+    "timestampMs": 9890,
+    "confidence": 0.8989
+  },
+  {
+    "text": " api.",
+    "startMs": 10000,
+    "endMs": 10480,
+    "timestampMs": 10240,
+    "confidence": 0.6272
+  },
+  {
+    "text": " Cukup",
+    "startMs": 10780,
+    "endMs": 11020,
+    "timestampMs": 10900,
+    "confidence": 0.8373
+  },
+  {
+    "text": " gabungkan",
+    "startMs": 11020,
+    "endMs": 11460,
+    "timestampMs": 11240,
+    "confidence": 0.9207
+  },
+  {
+    "text": " 3",
+    "startMs": 11460,
+    "endMs": 11680,
+    "timestampMs": 11570,
+    "confidence": 0.7527
+  },
+  {
+    "text": " alat",
+    "startMs": 11680,
+    "endMs": 12060,
+    "timestampMs": 11870,
+    "confidence": 0.8581
+  },
+  {
+    "text": " open",
+    "startMs": 12060,
+    "endMs": 12280,
+    "timestampMs": 12170,
+    "confidence": 0.6518
+  },
+  {
+    "text": " soarci",
+    "startMs": 12280,
+    "endMs": 12720,
+    "timestampMs": 12500,
+    "confidence": 0.5283
+  },
+  {
+    "text": " ini.",
+    "startMs": 12720,
+    "endMs": 12980,
+    "timestampMs": 12850,
+    "confidence": 0.9893
+  },
+  {
+    "text": " Pertama,",
+    "startMs": 13240,
+    "endMs": 13560,
+    "timestampMs": 13400,
+    "confidence": 0.8264
+  },
+  {
+    "text": " piper",
+    "startMs": 13780,
+    "endMs": 14040,
+    "timestampMs": 13910,
+    "confidence": 0.5174
+  },
+  {
+    "text": " TTS",
+    "startMs": 14040,
+    "endMs": 14380,
+    "timestampMs": 14210,
+    "confidence": 0.8213
+  },
+  {
+    "text": " untuk",
+    "startMs": 14380,
+    "endMs": 14760,
+    "timestampMs": 14570,
+    "confidence": 0.9656
+  },
+  {
+    "text": " bikin",
+    "startMs": 14760,
+    "endMs": 15160,
+    "timestampMs": 14960,
+    "confidence": 0.9625
+  },
+  {
+    "text": " suara",
+    "startMs": 15160,
+    "endMs": 15420,
+    "timestampMs": 15290,
+    "confidence": 0.9391
+  },
+  {
+    "text": " narasi",
+    "startMs": 15420,
+    "endMs": 15880,
+    "timestampMs": 15650,
+    "confidence": 0.8028
+  },
+  {
+    "text": " natural",
+    "startMs": 15880,
+    "endMs": 16220,
+    "timestampMs": 16050,
+    "confidence": 0.6895
+  },
+  {
+    "text": " secara",
+    "startMs": 16220,
+    "endMs": 16660,
+    "timestampMs": 16440,
+    "confidence": 0.963
+  },
+  {
+    "text": " offline.",
+    "startMs": 16660,
+    "endMs": 16980,
+    "timestampMs": 16820,
+    "confidence": 0.7621
+  },
+  {
+    "text": " Kedua,",
+    "startMs": 17380,
+    "endMs": 17680,
+    "timestampMs": 17530,
+    "confidence": 0.7964
+  },
+  {
+    "text": " fasteru",
+    "startMs": 18080,
+    "endMs": 18460,
+    "timestampMs": 18270,
+    "confidence": 0.2858
+  },
+  {
+    "text": " whisper",
+    "startMs": 18460,
+    "endMs": 18700,
+    "timestampMs": 18580,
+    "confidence": 0.295
+  },
+  {
+    "text": " untuk",
+    "startMs": 18700,
+    "endMs": 19040,
+    "timestampMs": 18870,
+    "confidence": 0.9753
+  },
+  {
+    "text": " ekstrak",
+    "startMs": 19040,
+    "endMs": 19420,
+    "timestampMs": 19230,
+    "confidence": 0.4861
+  },
+  {
+    "text": " subtitle",
+    "startMs": 19420,
+    "endMs": 19920,
+    "timestampMs": 19670,
+    "confidence": 0.4065
+  },
+  {
+    "text": " akurat",
+    "startMs": 19920,
+    "endMs": 20260,
+    "timestampMs": 20090,
+    "confidence": 0.8127
+  },
+  {
+    "text": " perkata",
+    "startMs": 20260,
+    "endMs": 20700,
+    "timestampMs": 20480,
+    "confidence": 0.8588
+  },
+  {
+    "text": " dalam",
+    "startMs": 20700,
+    "endMs": 20980,
+    "timestampMs": 20840,
+    "confidence": 0.8863
+  },
+  {
+    "text": " hitungan",
+    "startMs": 20980,
+    "endMs": 21460,
+    "timestampMs": 21220,
+    "confidence": 0.9378
+  },
+  {
+    "text": " detik.",
+    "startMs": 21460,
+    "endMs": 21820,
+    "timestampMs": 21640,
+    "confidence": 0.826
+  },
+  {
+    "text": " Ketiga,",
+    "startMs": 22000,
+    "endMs": 22300,
+    "timestampMs": 22150,
+    "confidence": 0.9347
+  },
+  {
+    "text": " remotion",
+    "startMs": 22720,
+    "endMs": 23140,
+    "timestampMs": 22930,
+    "confidence": 0.5614
+  },
+  {
+    "text": " untuk",
+    "startMs": 23140,
+    "endMs": 23460,
+    "timestampMs": 23300,
+    "confidence": 0.9839
+  },
+  {
+    "text": " merakit",
+    "startMs": 23460,
+    "endMs": 23880,
+    "timestampMs": 23670,
+    "confidence": 0.7443
+  },
+  {
+    "text": " animasi,",
+    "startMs": 23880,
+    "endMs": 24400,
+    "timestampMs": 24140,
+    "confidence": 0.9516
+  },
+  {
+    "text": " visual,",
+    "startMs": 24700,
+    "endMs": 24980,
+    "timestampMs": 24840,
+    "confidence": 0.7173
+  },
+  {
+    "text": " dan",
+    "startMs": 25340,
+    "endMs": 25420,
+    "timestampMs": 25380,
+    "confidence": 0.9781
+  },
+  {
+    "text": " text",
+    "startMs": 25420,
+    "endMs": 25640,
+    "timestampMs": 25530,
+    "confidence": 0.6635
+  },
+  {
+    "text": " langsung",
+    "startMs": 25640,
+    "endMs": 26000,
+    "timestampMs": 25820,
+    "confidence": 0.9779
+  },
+  {
+    "text": " jadi",
+    "startMs": 26000,
+    "endMs": 26220,
+    "timestampMs": 26110,
+    "confidence": 0.9208
+  },
+  {
+    "text": " video",
+    "startMs": 26220,
+    "endMs": 26600,
+    "timestampMs": 26410,
+    "confidence": 0.8748
+  },
+  {
+    "text": " full",
+    "startMs": 26600,
+    "endMs": 26820,
+    "timestampMs": 26710,
+    "confidence": 0.5966
+  },
+  {
+    "text": " HD",
+    "startMs": 26820,
+    "endMs": 27100,
+    "timestampMs": 26960,
+    "confidence": 0.7852
+  },
+  {
+    "text": " 1080p.",
+    "startMs": 27100,
+    "endMs": 28460,
+    "timestampMs": 27780,
+    "confidence": 0.7973
+  },
+  {
+    "text": " Sekali",
+    "startMs": 28460,
+    "endMs": 29020,
+    "timestampMs": 28740,
+    "confidence": 0.7483
+  },
+  {
+    "text": " ketik",
+    "startMs": 29020,
+    "endMs": 29340,
+    "timestampMs": 29180,
+    "confidence": 0.4847
+  },
+  {
+    "text": " perinta",
+    "startMs": 29340,
+    "endMs": 29700,
+    "timestampMs": 29520,
+    "confidence": 0.7493
+  },
+  {
+    "text": " di",
+    "startMs": 29700,
+    "endMs": 29860,
+    "timestampMs": 29780,
+    "confidence": 0.717
+  },
+  {
+    "text": " terminal,",
+    "startMs": 29860,
+    "endMs": 30220,
+    "timestampMs": 30040,
+    "confidence": 0.9273
+  },
+  {
+    "text": " video",
+    "startMs": 30520,
+    "endMs": 30720,
+    "timestampMs": 30620,
+    "confidence": 0.7622
+  },
+  {
+    "text": " siap",
+    "startMs": 30720,
+    "endMs": 31080,
+    "timestampMs": 30900,
+    "confidence": 0.9003
+  },
+  {
+    "text": " kuploh",
+    "startMs": 31080,
+    "endMs": 31360,
+    "timestampMs": 31220,
+    "confidence": 0.4981
+  },
+  {
+    "text": " at",
+    "startMs": 31360,
+    "endMs": 31500,
+    "timestampMs": 31430,
+    "confidence": 0.4739
+  },
+  {
+    "text": " ketiktok,",
+    "startMs": 31500,
+    "endMs": 32040,
+    "timestampMs": 31770,
+    "confidence": 0.6759
+  },
+  {
+    "text": " TLS,",
+    "startMs": 32260,
+    "endMs": 32520,
+    "timestampMs": 32390,
+    "confidence": 0.1241
+  },
+  {
+    "text": " dan",
+    "startMs": 32780,
+    "endMs": 32820,
+    "timestampMs": 32800,
+    "confidence": 0.9479
+  },
+  {
+    "text": " YouTube",
+    "startMs": 32820,
+    "endMs": 33100,
+    "timestampMs": 32960,
+    "confidence": 0.1548
+  },
+  {
+    "text": " source.",
+    "startMs": 33100,
+    "endMs": 33680,
+    "timestampMs": 33390,
+    "confidence": 0.1105
+  },
+  {
+    "text": " Simpan",
+    "startMs": 34040,
+    "endMs": 34400,
+    "timestampMs": 34220,
+    "confidence": 0.6877
+  },
+  {
+    "text": " video",
+    "startMs": 34400,
+    "endMs": 34700,
+    "timestampMs": 34550,
+    "confidence": 0.9733
+  },
+  {
+    "text": " ini",
+    "startMs": 34700,
+    "endMs": 35020,
+    "timestampMs": 34860,
+    "confidence": 0.9976
+  },
+  {
+    "text": " sekarang",
+    "startMs": 35020,
+    "endMs": 35360,
+    "timestampMs": 35190,
+    "confidence": 0.8434
+  },
+  {
+    "text": " biar",
+    "startMs": 35360,
+    "endMs": 35700,
+    "timestampMs": 35530,
+    "confidence": 0.92
+  },
+  {
+    "text": " tidak",
+    "startMs": 35700,
+    "endMs": 35840,
+    "timestampMs": 35770,
+    "confidence": 0.2819
+  },
+  {
+    "text": " lupa",
+    "startMs": 35840,
+    "endMs": 36080,
+    "timestampMs": 35960,
+    "confidence": 0.9539
+  },
+  {
+    "text": " stajaknya,",
+    "startMs": 36080,
+    "endMs": 36680,
+    "timestampMs": 36380,
+    "confidence": 0.4122
+  },
+  {
+    "text": " dan",
+    "startMs": 36980,
+    "endMs": 37060,
+    "timestampMs": 37020,
+    "confidence": 0.9774
+  },
+  {
+    "text": " langsung",
+    "startMs": 37060,
+    "endMs": 37360,
+    "timestampMs": 37210,
+    "confidence": 0.9957
+  },
+  {
+    "text": " coba",
+    "startMs": 37360,
+    "endMs": 37700,
+    "timestampMs": 37530,
+    "confidence": 0.8461
+  },
+  {
+    "text": " bangun",
+    "startMs": 37700,
+    "endMs": 38000,
+    "timestampMs": 37850,
+    "confidence": 0.8344
+  },
+  {
+    "text": " pipel",
+    "startMs": 38000,
+    "endMs": 38280,
+    "timestampMs": 38140,
+    "confidence": 0.4928
+  },
+  {
+    "text": " ini",
+    "startMs": 38280,
+    "endMs": 38420,
+    "timestampMs": 38350,
+    "confidence": 0.6359
+  },
+  {
+    "text": " kamu",
+    "startMs": 38420,
+    "endMs": 38700,
+    "timestampMs": 38560,
+    "confidence": 0.7988
+  },
+  {
+    "text": " hari",
+    "startMs": 38700,
+    "endMs": 38960,
+    "timestampMs": 38830,
+    "confidence": 0.9425
+  },
+  {
+    "text": " ini.",
+    "startMs": 38960,
+    "endMs": 39260,
+    "timestampMs": 39110,
+    "confidence": 0.9945
+  }
+]

@@ -1,0 +1,100 @@
+[
+  {
+    "text": "Hello",
+    "startMs": 0,
+    "endMs": 460,
+    "timestampMs": 230,
+    "confidence": 0.778
+  },
+  {
+    "text": " Operator.",
+    "startMs": 460,
+    "endMs": 1220,
+    "timestampMs": 840,
+    "confidence": 0.6992
+  },
+  {
+    "text": " All",
+    "startMs": 2100,
+    "endMs": 2260,
+    "timestampMs": 2180,
+    "confidence": 0.8859
+  },
+  {
+    "text": " five",
+    "startMs": 2260,
+    "endMs": 2600,
+    "timestampMs": 2430,
+    "confidence": 0.469
+  },
+  {
+    "text": " anti",
+    "startMs": 2600,
+    "endMs": 2880,
+    "timestampMs": 2740,
+    "confidence": 0.3184
+  },
+  {
+    "text": "-gravity",
+    "startMs": 2880,
+    "endMs": 3360,
+    "timestampMs": 3120,
+    "confidence": 0.9664
+  },
+  {
+    "text": " video",
+    "startMs": 3360,
+    "endMs": 3740,
+    "timestampMs": 3550,
+    "confidence": 0.6878
+  },
+  {
+    "text": " skills",
+    "startMs": 3740,
+    "endMs": 4060,
+    "timestampMs": 3900,
+    "confidence": 0.976
+  },
+  {
+    "text": " are",
+    "startMs": 4060,
+    "endMs": 4380,
+    "timestampMs": 4220,
+    "confidence": 0.9965
+  },
+  {
+    "text": " online",
+    "startMs": 4380,
+    "endMs": 4680,
+    "timestampMs": 4530,
+    "confidence": 0.9787
+  },
+  {
+    "text": " and",
+    "startMs": 4680,
+    "endMs": 5000,
+    "timestampMs": 4840,
+    "confidence": 0.9813
+  },
+  {
+    "text": " ready",
+    "startMs": 5000,
+    "endMs": 5160,
+    "timestampMs": 5080,
+    "confidence": 0.9995
+  },
+  {
+    "text": " to",
+    "startMs": 5160,
+    "endMs": 5360,
+    "timestampMs": 5260,
+    "confidence": 0.9185
+  },
+  {
+    "text": " roll.",
+    "startMs": 5360,
+    "endMs": 5620,
+    "timestampMs": 5490,
+    "confidence": 0.9618
+  }
+]
